@@ -1,42 +1,43 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Oswald, Archivo, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/layout/Providers";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CursorSpotlight from "@/components/layout/CursorSpotlight";
-import LoadingWrapper from "@/components/layout/LoadingWrapper";
-import AnimatedBackground from "@/components/layout/AnimatedBackground";
+import LogoLoader from "@/components/layout/LogoLoader";
 
-const inter = Inter({
-  variable: "--font-inter",
+const oswald = Oswald({
+  weight: "700",
   subsets: ["latin"],
+  variable: "--font-oswald",
+  display: "swap",
+});
+
+const archivo = Archivo({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
+const archivoNarrow = Archivo_Narrow({
+  weight: "500",
+  subsets: ["latin"],
+  variable: "--font-archivo-narrow",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: 'E-Cell GLA University | Entrepreneurship Cell Mathura',
-  description: 'E-Cell GLAU is a student-run non-profit organization inspiring and guiding startups. Join 2500+ members fostering innovation.',
-  keywords: 'e-cell, gla university, entrepreneurship, startups, mathura, innovation',
+  title: "E-Cell GLA University | Entrepreneurship Cell Mathura",
+  description:
+    "E-Cell GLAU is a student-run non-profit organization inspiring and guiding startups at GLA University, Mathura.",
+  keywords: "e-cell, gla university, entrepreneurship, startups, mathura, innovation",
   metadataBase: new URL("https://ecell.gla.ac.in"),
   openGraph: {
-    title: 'E-Cell GLA University',
-    description: 'Where students don\'t just dream, they build.',
-    url: 'https://ecell.gla.ac.in',
-    siteName: 'E-Cell GLAU',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-      },
-    ],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'E-Cell GLA University',
-    description: 'Ideas. Actions. Results.',
-    images: ['/twitter-image.png'],
+    title: "E-Cell GLA University",
+    description: "Where students do not just dream, they build.",
+    url: "https://ecell.gla.ac.in",
+    siteName: "E-Cell GLAU",
+    type: "website",
   },
 };
 
@@ -46,7 +47,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html
+      lang="en"
+      className={`${oswald.variable} ${archivo.variable} ${archivoNarrow.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -54,38 +58,35 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "E-Cell GLA University",
-              "url": "https://ecell.gla.ac.in",
-              "logo": "https://ecell.gla.ac.in/logo.png",
-              "contactPoint": {
+              name: "E-Cell GLA University",
+              url: "https://ecell.gla.ac.in",
+              logo: "https://ecell.gla.ac.in/images/logos/ecell-mark-orange.webp",
+              contactPoint: {
                 "@type": "ContactPoint",
-                "telephone": "+91-8076527770",
-                "email": "ecell@gla.ac.in"
+                telephone: "+91-8076527770",
+                email: "ecell@gla.ac.in",
               },
-              "address": {
+              address: {
                 "@type": "PostalAddress",
-                "streetAddress": "17km Stone, NH-19",
-                "addressLocality": "Mathura",
-                "postalCode": "281406",
-                "addressCountry": "IN"
-              }
-            })
+                streetAddress: "17km Stone, NH-19",
+                addressLocality: "Mathura",
+                postalCode: "281406",
+                addressCountry: "IN",
+              },
+            }),
           }}
         />
       </head>
-      <body className={`${inter.variable} antialiased`}>
-        <a href="#main-content" className="skip-link">Skip to main content</a>
-        <Providers>
-          <LoadingWrapper>
-            <div className="relative z-10 min-h-screen flex flex-col bg-transparent">
-              <AnimatedBackground />
-              <CursorSpotlight />
-              <Navbar />
-              <main id="main-content" className="flex-grow">{children}</main>
-              <Footer />
-            </div>
-          </LoadingWrapper>
-        </Providers>
+      <body className="grained min-h-dvh flex flex-col">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        <Navbar />
+        <LogoLoader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

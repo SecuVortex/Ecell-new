@@ -1,197 +1,821 @@
 {
   "councils": {
     "1.0": [
-      { "name": "Aayush Singhal", "role": "Member", "photo": "/images/StudentCouncil/1.0/Aayush Singhal-01.png" },
-      { "name": "Amit Mishra", "role": "Member", "photo": "/images/StudentCouncil/1.0/Amit Mishra-01.png" },
-      { "name": "Anindya Singh", "role": "Member", "photo": "/images/StudentCouncil/1.0/Anindya Singh-01.png" },
-      { "name": "Dhruv Dhingra", "role": "Member", "photo": "/images/StudentCouncil/1.0/Dhruv Dhingra-01.png" },
-      { "name": "Mohit Divyansh Tripathi", "role": "Member", "photo": "/images/StudentCouncil/1.0/Mohit Divyansh Tripathi-01.png" },
-      { "name": "Prankur Chaturvedi", "role": "Member", "photo": "/images/StudentCouncil/1.0/Prankur Chaturvedi-01.png" },
-      { "name": "Ravi Shankar Dubey", "role": "Member", "photo": "/images/StudentCouncil/1.0/Ravi Shankar Dubey-01.png" },
-      { "name": "Siddhant Agrawal", "role": "Member", "photo": "/images/StudentCouncil/1.0/Siddhant Agrawal-01.png" }
+      {
+        "name": "Aayush Singhal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Aayush Singhal-01.webp"
+      },
+      {
+        "name": "Amit Mishra",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Amit Mishra-01.webp"
+      },
+      {
+        "name": "Anindya Singh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Anindya Singh-01.webp"
+      },
+      {
+        "name": "Dhruv Dhingra",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Dhruv Dhingra-01.webp"
+      },
+      {
+        "name": "Mohit Divyansh Tripathi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Mohit Divyansh Tripathi-01.webp"
+      },
+      {
+        "name": "Prankur Chaturvedi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Prankur Chaturvedi-01.webp"
+      },
+      {
+        "name": "Ravi Shankar Dubey",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Ravi Shankar Dubey-01.webp"
+      },
+      {
+        "name": "Siddhant Agrawal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/1.0/Siddhant Agrawal-01.webp"
+      }
     ],
     "2.0": [
-      { "name": "Akansha Verma", "role": "Member", "photo": "/images/StudentCouncil/2.0/Akansha Verma-01.png" },
-      { "name": "Akshay Srivastava", "role": "Member", "photo": "/images/StudentCouncil/2.0/Akshay Srivastava-01.png" },
-      { "name": "Amit Mishra", "role": "Member", "photo": "/images/StudentCouncil/2.0/Amit Mishra-01.png" },
-      { "name": "Anindya Singh", "role": "Member", "photo": "/images/StudentCouncil/2.0/Anindya Singh-01.png" },
-      { "name": "Bhavya Hardasani", "role": "Member", "photo": "/images/StudentCouncil/2.0/Bhavya Hardasani-01.png" },
-      { "name": "Jay Kattyayan", "role": "Member", "photo": "/images/StudentCouncil/2.0/Jay Kattyayan-01.png" },
-      { "name": "Karan Bhardwaj", "role": "Member", "photo": "/images/StudentCouncil/2.0/Karan Bhardwaj-01.png" },
-      { "name": "Parth Dutt", "role": "Member", "photo": "/images/StudentCouncil/2.0/Parth Dutt-01.png" },
-      { "name": "Prankur Chaturvedi", "role": "Member", "photo": "/images/StudentCouncil/2.0/Prankur Chaturvedi-01.png" },
-      { "name": "Siddhartha Bajpai", "role": "Member", "photo": "/images/StudentCouncil/2.0/Siddhartha Bajpai-01.png" }
+      {
+        "name": "Akansha Verma",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Akansha Verma-01.webp"
+      },
+      {
+        "name": "Akshay Srivastava",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Akshay Srivastava-01.webp"
+      },
+      {
+        "name": "Amit Mishra",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Amit Mishra-01.webp"
+      },
+      {
+        "name": "Anindya Singh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Anindya Singh-01.webp"
+      },
+      {
+        "name": "Bhavya Hardasani",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Bhavya Hardasani-01.webp"
+      },
+      {
+        "name": "Jay Kattyayan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Jay Kattyayan-01.webp"
+      },
+      {
+        "name": "Karan Bhardwaj",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Karan Bhardwaj-01.webp"
+      },
+      {
+        "name": "Parth Dutt",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Parth Dutt-01.webp"
+      },
+      {
+        "name": "Prankur Chaturvedi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Prankur Chaturvedi-01.webp"
+      },
+      {
+        "name": "Siddhartha Bajpai",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/2.0/Siddhartha Bajpai-01.webp"
+      }
     ],
     "3.0": [
-      { "name": "Ashay Vishnoi", "role": "Member", "photo": "/images/StudentCouncil/3.0/Ashay Vishnoi-01.png" },
-      { "name": "Mritunjay Singh", "role": "Member", "photo": "/images/StudentCouncil/3.0/Mritunjay Singh-01.png" },
-      { "name": "Nirmal Kumar", "role": "Member", "photo": "/images/StudentCouncil/3.0/Nirmal Kumar-01.png" },
-      { "name": "Pranao Sinha", "role": "Member", "photo": "/images/StudentCouncil/3.0/Pranao Sinha-01.png" },
-      { "name": "Prashun Dalmia", "role": "Member", "photo": "/images/StudentCouncil/3.0/Prashun Dalmia-01.png" },
-      { "name": "Rishabh Srivastava", "role": "Member", "photo": "/images/StudentCouncil/3.0/Rishabh Srivastava-01.png" },
-      { "name": "Sagar Gupta", "role": "Member", "photo": "/images/StudentCouncil/3.0/Sagar Gupta-01.png" },
-      { "name": "Sharad Pal", "role": "Member", "photo": "/images/StudentCouncil/3.0/Sharad Pal-01.png" },
-      { "name": "Shivam Tureha", "role": "Member", "photo": "/images/StudentCouncil/3.0/Shivam Tureha-01.png" },
-      { "name": "Siddhartha Bajpai", "role": "Member", "photo": "/images/StudentCouncil/3.0/Siddhartha Bajpai-01.png" }
+      {
+        "name": "Ashay Vishnoi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Ashay Vishnoi-01.webp"
+      },
+      {
+        "name": "Mritunjay Singh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Mritunjay Singh-01.webp"
+      },
+      {
+        "name": "Nirmal Kumar",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Nirmal Kumar-01.webp"
+      },
+      {
+        "name": "Pranao Sinha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Pranao Sinha-01.webp"
+      },
+      {
+        "name": "Prashun Dalmia",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Prashun Dalmia-01.webp"
+      },
+      {
+        "name": "Rishabh Srivastava",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Rishabh Srivastava-01.webp"
+      },
+      {
+        "name": "Sagar Gupta",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Sagar Gupta-01.webp"
+      },
+      {
+        "name": "Sharad Pal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Sharad Pal-01.webp"
+      },
+      {
+        "name": "Shivam Tureha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Shivam Tureha-01.webp"
+      },
+      {
+        "name": "Siddhartha Bajpai",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/3.0/Siddhartha Bajpai-01.webp"
+      }
     ],
     "4.0": [
-      { "name": "Ashay Vishnoi", "role": "Member", "photo": "/images/StudentCouncil/4.0/Ashay Vishnoi-01.png" },
-      { "name": "Krishan Agrawal", "role": "Member", "photo": "/images/StudentCouncil/4.0/Krishan Agrawal-01.png" },
-      { "name": "Nakul Kaushal", "role": "Member", "photo": "/images/StudentCouncil/4.0/Nakul Kaushal-01.png" },
-      { "name": "Nihit Jain", "role": "Member", "photo": "/images/StudentCouncil/4.0/Nihit Jain-01.png" },
-      { "name": "Nilesh Singh", "role": "Member", "photo": "/images/StudentCouncil/4.0/Nilesh Singh-01.png" },
-      { "name": "Sagar Gupta", "role": "Member", "photo": "/images/StudentCouncil/4.0/Sagar Gupta-01.png" },
-      { "name": "Shubham Ratani", "role": "Member", "photo": "/images/StudentCouncil/4.0/Shubham Ratani-01.png" }
+      {
+        "name": "Ashay Vishnoi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Ashay Vishnoi-01.webp"
+      },
+      {
+        "name": "Krishan Agrawal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Krishan Agrawal-01.webp"
+      },
+      {
+        "name": "Nakul Kaushal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Nakul Kaushal-01.webp"
+      },
+      {
+        "name": "Nihit Jain",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Nihit Jain-01.webp"
+      },
+      {
+        "name": "Nilesh Singh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Nilesh Singh-01.webp"
+      },
+      {
+        "name": "Sagar Gupta",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Sagar Gupta-01.webp"
+      },
+      {
+        "name": "Shubham Ratani",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/4.0/Shubham Ratani-01.webp"
+      }
     ],
     "5.0": [
-      { "name": "Adesh Chauhan", "role": "Member", "photo": "/images/StudentCouncil/5.0/Adesh Chauhan-01.png" },
-      { "name": "Animesh Raghuvanshi", "role": "Member", "photo": "/images/StudentCouncil/5.0/Animesh Raghuvanshi-01.png" },
-      { "name": "Ayush Gupta", "role": "Member", "photo": "/images/StudentCouncil/5.0/Ayush Gupta-01.png" },
-      { "name": "Gitansh Sehgal", "role": "Member", "photo": "/images/StudentCouncil/5.0/Gitansh Sehgal-01.png" },
-      { "name": "Jai Narayan Jain", "role": "Member", "photo": "/images/StudentCouncil/5.0/Jai Narayan Jain-01.png" },
-      { "name": "Kashish Sahu", "role": "Member", "photo": "/images/StudentCouncil/5.0/Kashish Sahu-01.png" },
-      { "name": "Mayank Gupta", "role": "Member", "photo": "/images/StudentCouncil/5.0/Mayank Gupta-01.png" },
-      { "name": "Riya Narain", "role": "Member", "photo": "/images/StudentCouncil/5.0/Riya Narain-01.png" },
-      { "name": "Sankalp Chaturvedi", "role": "Member", "photo": "/images/StudentCouncil/5.0/Sankalp Chaturvedi-01.png" },
-      { "name": "Shubhangi Singh", "role": "Member", "photo": "/images/StudentCouncil/5.0/Shubhangi Singh-01.png" },
-      { "name": "Vishesh Agarwal", "role": "Member", "photo": "/images/StudentCouncil/5.0/Vishesh Agarwal-01.png" }
+      {
+        "name": "Adesh Chauhan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Adesh Chauhan-01.webp"
+      },
+      {
+        "name": "Animesh Raghuvanshi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Animesh Raghuvanshi-01.webp"
+      },
+      {
+        "name": "Ayush Gupta",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Ayush Gupta-01.webp"
+      },
+      {
+        "name": "Gitansh Sehgal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Gitansh Sehgal-01.webp"
+      },
+      {
+        "name": "Jai Narayan Jain",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Jai Narayan Jain-01.webp"
+      },
+      {
+        "name": "Kashish Sahu",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Kashish Sahu-01.webp"
+      },
+      {
+        "name": "Mayank Gupta",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Mayank Gupta-01.webp"
+      },
+      {
+        "name": "Riya Narain",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Riya Narain-01.webp"
+      },
+      {
+        "name": "Sankalp Chaturvedi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Sankalp Chaturvedi-01.webp"
+      },
+      {
+        "name": "Shubhangi Singh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Shubhangi Singh-01.webp"
+      },
+      {
+        "name": "Vishesh Agarwal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/5.0/Vishesh Agarwal-01.webp"
+      }
     ],
     "6.0": [
-      { "name": "Abhishek Chaubey", "role": "Member", "photo": "/images/StudentCouncil/6.0/Abhishek Chaubey-01.png" },
-      { "name": "Akhil", "role": "Member", "photo": "/images/StudentCouncil/6.0/Akhil-01.png" },
-      { "name": "Alok", "role": "Member", "photo": "/images/StudentCouncil/6.0/Alok-01.png" },
-      { "name": "Aman", "role": "Member", "photo": "/images/StudentCouncil/6.0/Aman-01.png" },
-      { "name": "Anurag", "role": "Member", "photo": "/images/StudentCouncil/6.0/Anurag-01.png" },
-      { "name": "Ashish", "role": "Member", "photo": "/images/StudentCouncil/6.0/Ashish.png" },
-      { "name": "Ayush", "role": "Member", "photo": "/images/StudentCouncil/6.0/Ayush-01.png" },
-      { "name": "Bhumika", "role": "Member", "photo": "/images/StudentCouncil/6.0/Bhumika.png" },
-      { "name": "Deeksha Badhauria", "role": "Member", "photo": "/images/StudentCouncil/6.0/Deeksha Badhauria-01.png" },
-      { "name": "Deeksha", "role": "Member", "photo": "/images/StudentCouncil/6.0/Deeksha-01.png" },
-      { "name": "Devansh", "role": "Member", "photo": "/images/StudentCouncil/6.0/Devansh-01.png" },
-      { "name": "Gaurang", "role": "Member", "photo": "/images/StudentCouncil/6.0/Gaurang-01.png" },
-      { "name": "Jaideep", "role": "Member", "photo": "/images/StudentCouncil/6.0/Jaideep-01.png" },
-      { "name": "Mayank", "role": "Member", "photo": "/images/StudentCouncil/6.0/Mayank-01.png" },
-      { "name": "Naman", "role": "Member", "photo": "/images/StudentCouncil/6.0/Naman-01.png" },
-      { "name": "Niharika", "role": "Member", "photo": "/images/StudentCouncil/6.0/Niharika-01.png" },
-      { "name": "Pawan", "role": "Member", "photo": "/images/StudentCouncil/6.0/Pawan-01.png" },
-      { "name": "Rudra Pratap", "role": "Member", "photo": "/images/StudentCouncil/6.0/Rudra Pratap-01.png" },
-      { "name": "Shailja", "role": "Member", "photo": "/images/StudentCouncil/6.0/Shailja-01.png" },
-      { "name": "Shipra", "role": "Member", "photo": "/images/StudentCouncil/6.0/Shipra-01.png" },
-      { "name": "Shiv", "role": "Member", "photo": "/images/StudentCouncil/6.0/Shiv-01.png" },
-      { "name": "Shivansh", "role": "Member", "photo": "/images/StudentCouncil/6.0/Shivansh-01.png" },
-      { "name": "Sristhi", "role": "Member", "photo": "/images/StudentCouncil/6.0/Sristhi-01.png" },
-      { "name": "Utkarsh", "role": "Member", "photo": "/images/StudentCouncil/6.0/Utkarsh-01.png" },
-      { "name": "Varzika", "role": "Member", "photo": "/images/StudentCouncil/6.0/Varzika-01.png" },
-      { "name": "Veer", "role": "Member", "photo": "/images/StudentCouncil/6.0/Veer-01.png" },
-      { "name": "Yashasvi", "role": "Member", "photo": "/images/StudentCouncil/6.0/Yashasvi-01.png" }
+      {
+        "name": "Abhishek Chaubey",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Abhishek Chaubey-01.webp"
+      },
+      {
+        "name": "Akhil",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Akhil-01.webp"
+      },
+      {
+        "name": "Alok",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Alok-01.webp"
+      },
+      {
+        "name": "Aman",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Aman-01.webp"
+      },
+      {
+        "name": "Anurag",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Anurag-01.webp"
+      },
+      {
+        "name": "Ashish",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Ashish.webp"
+      },
+      {
+        "name": "Ayush",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Ayush-01.webp"
+      },
+      {
+        "name": "Bhumika",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Bhumika.webp"
+      },
+      {
+        "name": "Deeksha Badhauria",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Deeksha Badhauria-01.webp"
+      },
+      {
+        "name": "Deeksha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Deeksha-01.webp"
+      },
+      {
+        "name": "Devansh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Devansh-01.webp"
+      },
+      {
+        "name": "Gaurang",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Gaurang-01.webp"
+      },
+      {
+        "name": "Jaideep",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Jaideep-01.webp"
+      },
+      {
+        "name": "Mayank",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Mayank-01.webp"
+      },
+      {
+        "name": "Naman",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Naman-01.webp"
+      },
+      {
+        "name": "Niharika",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Niharika-01.webp"
+      },
+      {
+        "name": "Pawan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Pawan-01.webp"
+      },
+      {
+        "name": "Rudra Pratap",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Rudra Pratap-01.webp"
+      },
+      {
+        "name": "Shailja",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Shailja-01.webp"
+      },
+      {
+        "name": "Shipra",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Shipra-01.webp"
+      },
+      {
+        "name": "Shiv",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Shiv-01.webp"
+      },
+      {
+        "name": "Shivansh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Shivansh-01.webp"
+      },
+      {
+        "name": "Sristhi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Sristhi-01.webp"
+      },
+      {
+        "name": "Utkarsh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Utkarsh-01.webp"
+      },
+      {
+        "name": "Varzika",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Varzika-01.webp"
+      },
+      {
+        "name": "Veer",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Veer-01.webp"
+      },
+      {
+        "name": "Yashasvi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/6.0/Yashasvi-01.webp"
+      }
     ],
     "7.0": [
-      { "name": "Abhishek", "role": "Member", "photo": "/images/StudentCouncil/7.0/Abhishek-01.png" },
-      { "name": "Akhil", "role": "Member", "photo": "/images/StudentCouncil/7.0/Akhil-01.png" },
-      { "name": "Alok", "role": "Member", "photo": "/images/StudentCouncil/7.0/Alok-01.png" },
-      { "name": "Anushka Chauhan", "role": "Member", "photo": "/images/StudentCouncil/7.0/Anushka chauhan.png" },
-      { "name": "Aryan", "role": "Member", "photo": "/images/StudentCouncil/7.0/Aryan-01.png" },
-      { "name": "Aryan", "role": "Member", "photo": "/images/StudentCouncil/7.0/Aryan.png" },
-      { "name": "Ayushi", "role": "Member", "photo": "/images/StudentCouncil/7.0/Ayushi-01.png" },
-      { "name": "Devdutt", "role": "Member", "photo": "/images/StudentCouncil/7.0/Devdutt.png" },
-      { "name": "Gaurang", "role": "Member", "photo": "/images/StudentCouncil/7.0/Gaurang-01.png" },
-      { "name": "Harsh", "role": "Member", "photo": "/images/StudentCouncil/7.0/Harsh-01.png" },
-      { "name": "Ishan", "role": "Member", "photo": "/images/StudentCouncil/7.0/Ishan-01.png" },
-      { "name": "Keshav", "role": "Member", "photo": "/images/StudentCouncil/7.0/Keshav-01.png" },
-      { "name": "Love", "role": "Member", "photo": "/images/StudentCouncil/7.0/Love-01.png" },
-      { "name": "Monishka", "role": "Member", "photo": "/images/StudentCouncil/7.0/Monishka-01.png" },
-      { "name": "Muskan", "role": "Member", "photo": "/images/StudentCouncil/7.0/Muskan-01.png" },
-      { "name": "Nimisha", "role": "Member", "photo": "/images/StudentCouncil/7.0/Nimisha-01.png" },
-      { "name": "Pragya", "role": "Member", "photo": "/images/StudentCouncil/7.0/Pragya-01.png" },
-      { "name": "Pratima", "role": "Member", "photo": "/images/StudentCouncil/7.0/Pratima-01.png" },
-      { "name": "Rajmohan", "role": "Member", "photo": "/images/StudentCouncil/7.0/Rajmohan-01.png" },
-      { "name": "Sahil", "role": "Member", "photo": "/images/StudentCouncil/7.0/Sahil-01.png" },
-      { "name": "Sakshi", "role": "Member", "photo": "/images/StudentCouncil/7.0/Sakshi-01.png" },
-      { "name": "Samarth", "role": "Member", "photo": "/images/StudentCouncil/7.0/Samarth-01.png" },
-      { "name": "Srishti", "role": "Member", "photo": "/images/StudentCouncil/7.0/Srishti.png" },
-      { "name": "Sunishka", "role": "Member", "photo": "/images/StudentCouncil/7.0/Sunishka1.png" },
-      { "name": "Tanya", "role": "Member", "photo": "/images/StudentCouncil/7.0/Tanya-01.png" },
-      { "name": "Utkarsh", "role": "Member", "photo": "/images/StudentCouncil/7.0/Utkarsh-01.png" },
-      { "name": "Veer", "role": "Member", "photo": "/images/StudentCouncil/7.0/Veer-01.png" },
-      { "name": "Vibhor", "role": "Member", "photo": "/images/StudentCouncil/7.0/Vibhor-01.png" },
-      { "name": "X", "role": "Member", "photo": "/images/StudentCouncil/7.0/X-01.png" },
-      { "name": "Yahskant", "role": "Member", "photo": "/images/StudentCouncil/7.0/Yahskant-01.png" },
-      { "name": "Yash", "role": "Member", "photo": "/images/StudentCouncil/7.0/Yash-01.png" }
+      {
+        "name": "Abhishek",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Abhishek-01.webp"
+      },
+      {
+        "name": "Akhil",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Akhil-01.webp"
+      },
+      {
+        "name": "Alok",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Alok-01.webp"
+      },
+      {
+        "name": "Anushka Chauhan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Anushka chauhan.webp"
+      },
+      {
+        "name": "Aryan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Aryan-01.webp"
+      },
+      {
+        "name": "Aryan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Aryan.webp"
+      },
+      {
+        "name": "Ayushi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Ayushi-01.webp"
+      },
+      {
+        "name": "Devdutt",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Devdutt.webp"
+      },
+      {
+        "name": "Gaurang",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Gaurang-01.webp"
+      },
+      {
+        "name": "Harsh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Harsh-01.webp"
+      },
+      {
+        "name": "Ishan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Ishan-01.webp"
+      },
+      {
+        "name": "Keshav",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Keshav-01.webp"
+      },
+      {
+        "name": "Love",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Love-01.webp"
+      },
+      {
+        "name": "Monishka",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Monishka-01.webp"
+      },
+      {
+        "name": "Muskan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Muskan-01.webp"
+      },
+      {
+        "name": "Nimisha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Nimisha-01.webp"
+      },
+      {
+        "name": "Pragya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Pragya-01.webp"
+      },
+      {
+        "name": "Pratima",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Pratima-01.webp"
+      },
+      {
+        "name": "Rajmohan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Rajmohan-01.webp"
+      },
+      {
+        "name": "Sahil",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Sahil-01.webp"
+      },
+      {
+        "name": "Sakshi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Sakshi-01.webp"
+      },
+      {
+        "name": "Samarth",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Samarth-01.webp"
+      },
+      {
+        "name": "Srishti",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Srishti.webp"
+      },
+      {
+        "name": "Sunishka",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Sunishka1.webp"
+      },
+      {
+        "name": "Tanya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Tanya-01.webp"
+      },
+      {
+        "name": "Utkarsh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Utkarsh-01.webp"
+      },
+      {
+        "name": "Veer",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Veer-01.webp"
+      },
+      {
+        "name": "Vibhor",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Vibhor-01.webp"
+      },
+      {
+        "name": "X",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/X-01.webp"
+      },
+      {
+        "name": "Yahskant",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Yahskant-01.webp"
+      },
+      {
+        "name": "Yash",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/7.0/Yash-01.webp"
+      }
     ],
     "9.0": [
-      { "name": "Abhishek", "role": "Member", "photo": "/images/StudentCouncil/9.0/Abhishek.png" },
-      { "name": "Agrima", "role": "Member", "photo": "/images/StudentCouncil/9.0/Agrima.png" },
-      { "name": "Animesh", "role": "Member", "photo": "/images/StudentCouncil/9.0/Animesh.png" },
-      { "name": "Ansh", "role": "Member", "photo": "/images/StudentCouncil/9.0/Ansh.png" },
-      { "name": "Bhavya", "role": "Member", "photo": "/images/StudentCouncil/9.0/Bhavya.png" },
-      { "name": "Divyansh", "role": "Member", "photo": "/images/StudentCouncil/9.0/Divyansh.png" },
-      { "name": "Drashya", "role": "Member", "photo": "/images/StudentCouncil/9.0/Drashya.png" },
-      { "name": "Rashika", "role": "Member", "photo": "/images/StudentCouncil/9.0/Rashika.png" },
-      { "name": "Sakshi", "role": "Member", "photo": "/images/StudentCouncil/9.0/Sakshi.png" },
-      { "name": "Shivam", "role": "Member", "photo": "/images/StudentCouncil/9.0/Shivam.png" },
-      { "name": "Sumit", "role": "Member", "photo": "/images/StudentCouncil/9.0/Sumit.png" },
-      { "name": "Tanisha", "role": "Member", "photo": "/images/StudentCouncil/9.0/Tanisha.png" },
-      { "name": "Uday", "role": "Member", "photo": "/images/StudentCouncil/9.0/Uday.png" },
-      { "name": "Hardik", "role": "Member", "photo": "/images/StudentCouncil/9.0/hardik.png" },
-      { "name": "Srajal", "role": "Member", "photo": "/images/StudentCouncil/9.0/srajal.png" }
+      {
+        "name": "Abhishek",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Abhishek.webp"
+      },
+      {
+        "name": "Agrima",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Agrima.webp"
+      },
+      {
+        "name": "Animesh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Animesh.webp"
+      },
+      {
+        "name": "Ansh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Ansh.webp"
+      },
+      {
+        "name": "Bhavya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Bhavya.webp"
+      },
+      {
+        "name": "Divyansh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Divyansh.webp"
+      },
+      {
+        "name": "Drashya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Drashya.webp"
+      },
+      {
+        "name": "Rashika",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Rashika.webp"
+      },
+      {
+        "name": "Sakshi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Sakshi.webp"
+      },
+      {
+        "name": "Shivam",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Shivam.webp"
+      },
+      {
+        "name": "Sumit",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Sumit.webp"
+      },
+      {
+        "name": "Tanisha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Tanisha.webp"
+      },
+      {
+        "name": "Uday",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/Uday.webp"
+      },
+      {
+        "name": "Hardik",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/hardik.webp"
+      },
+      {
+        "name": "Srajal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/9.0/srajal.webp"
+      }
     ],
     "10.0": [
-      { "name": "Abhay", "role": "Member", "photo": "/images/StudentCouncil/10.0/Abhay.png" },
-      { "name": "Aman", "role": "Member", "photo": "/images/StudentCouncil/10.0/Aman.png" },
-      { "name": "Animesh", "role": "Member", "photo": "/images/StudentCouncil/10.0/Animesh.png" },
-      { "name": "Anmol", "role": "Member", "photo": "/images/StudentCouncil/10.0/Anmol.png" },
-      { "name": "Deepak Sir", "role": "Member", "photo": "/images/StudentCouncil/10.0/Deepak_Sir.png" },
-      { "name": "Harsh", "role": "Member", "photo": "/images/StudentCouncil/10.0/Harsh.png" },
-      { "name": "Krishna", "role": "Member", "photo": "/images/StudentCouncil/10.0/Krishna.png" },
-      { "name": "Nandini", "role": "Member", "photo": "/images/StudentCouncil/10.0/Nandini.png" },
-      { "name": "Nishant", "role": "Member", "photo": "/images/StudentCouncil/10.0/Nishant.png" },
-      { "name": "Nupur", "role": "Member", "photo": "/images/StudentCouncil/10.0/Nupur.png" },
-      { "name": "Radha", "role": "Member", "photo": "/images/StudentCouncil/10.0/Radha.png" },
-      { "name": "Rishi", "role": "Member", "photo": "/images/StudentCouncil/10.0/Rishi.png" },
-      { "name": "Riya", "role": "Member", "photo": "/images/StudentCouncil/10.0/Riya.png" },
-      { "name": "Sajal", "role": "Member", "photo": "/images/StudentCouncil/10.0/Sajal.png" },
-      { "name": "Shivam", "role": "Member", "photo": "/images/StudentCouncil/10.0/Shivam.png" },
-      { "name": "Shivansh", "role": "Member", "photo": "/images/StudentCouncil/10.0/Shivansh.png" },
-      { "name": "Somya", "role": "Member", "photo": "/images/StudentCouncil/10.0/Somya.png" },
-      { "name": "Sumit", "role": "Member", "photo": "/images/StudentCouncil/10.0/Sumit.png" },
-      { "name": "Tanisha", "role": "Member", "photo": "/images/StudentCouncil/10.0/Tanisha.png" },
-      { "name": "Tanishq", "role": "Member", "photo": "/images/StudentCouncil/10.0/Tanishq.png" },
-      { "name": "Uday", "role": "Member", "photo": "/images/StudentCouncil/10.0/Uday.png" },
-      { "name": "Yanshi", "role": "Member", "photo": "/images/StudentCouncil/10.0/Yanshi.png" }
+      {
+        "name": "Abhay",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Abhay.webp"
+      },
+      {
+        "name": "Aman",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Aman.webp"
+      },
+      {
+        "name": "Animesh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Animesh.webp"
+      },
+      {
+        "name": "Anmol",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Anmol.webp"
+      },
+      {
+        "name": "Deepak Sir",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Deepak_Sir.webp"
+      },
+      {
+        "name": "Harsh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Harsh.webp"
+      },
+      {
+        "name": "Krishna",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Krishna.webp"
+      },
+      {
+        "name": "Nandini",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Nandini.webp"
+      },
+      {
+        "name": "Nishant",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Nishant.webp"
+      },
+      {
+        "name": "Nupur",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Nupur.webp"
+      },
+      {
+        "name": "Radha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Radha.webp"
+      },
+      {
+        "name": "Rishi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Rishi.webp"
+      },
+      {
+        "name": "Riya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Riya.webp"
+      },
+      {
+        "name": "Sajal",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Sajal.webp"
+      },
+      {
+        "name": "Shivam",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Shivam.webp"
+      },
+      {
+        "name": "Shivansh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Shivansh.webp"
+      },
+      {
+        "name": "Somya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Somya.webp"
+      },
+      {
+        "name": "Sumit",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Sumit.webp"
+      },
+      {
+        "name": "Tanisha",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Tanisha.webp"
+      },
+      {
+        "name": "Tanishq",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Tanishq.webp"
+      },
+      {
+        "name": "Uday",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Uday.webp"
+      },
+      {
+        "name": "Yanshi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/10.0/Yanshi.webp"
+      }
     ],
     "11.0": [
-      { "name": "Abhinav", "role": "Member", "photo": "/images/StudentCouncil/11.0/abhinav.png" },
-      { "name": "Anuj", "role": "Member", "photo": "/images/StudentCouncil/11.0/anuj.png" },
-      { "name": "Aryan", "role": "Member", "photo": "/images/StudentCouncil/11.0/aryan.png" },
-      { "name": "Asmit", "role": "Member", "photo": "/images/StudentCouncil/11.0/asmit.png" },
-      { "name": "Harsh", "role": "Member", "photo": "/images/StudentCouncil/11.0/harsh.png" },
-      { "name": "Harshit", "role": "Member", "photo": "/images/StudentCouncil/11.0/harshit.png" },
-      { "name": "Krishna", "role": "Member", "photo": "/images/StudentCouncil/11.0/krishna.png" },
-      { "name": "Nancy", "role": "Member", "photo": "/images/StudentCouncil/11.0/nancy.png" },
-      { "name": "Rishi", "role": "Member", "photo": "/images/StudentCouncil/11.0/rishi.png" },
-      { "name": "Sajal Gupta", "role": "Member", "photo": "/images/StudentCouncil/11.0/sajalgupta.png" },
-      { "name": "Samarth", "role": "Member", "photo": "/images/StudentCouncil/11.0/samarth.png" },
-      { "name": "Sarthak", "role": "Member", "photo": "/images/StudentCouncil/11.0/sarthak.png" },
-      { "name": "Somya", "role": "Member", "photo": "/images/StudentCouncil/11.0/somya.png" },
-      { "name": "Tarun", "role": "Member", "photo": "/images/StudentCouncil/11.0/tarun.png" },
-      { "name": "Unknown", "role": "Member", "photo": "/images/StudentCouncil/11.0/20.png" }
+      {
+        "name": "Abhinav",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/abhinav.webp"
+      },
+      {
+        "name": "Anuj",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/anuj.webp"
+      },
+      {
+        "name": "Aryan",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/aryan.webp"
+      },
+      {
+        "name": "Asmit",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/asmit.webp"
+      },
+      {
+        "name": "Harsh",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/harsh.webp"
+      },
+      {
+        "name": "Harshit",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/harshit.webp"
+      },
+      {
+        "name": "Krishna",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/krishna.webp"
+      },
+      {
+        "name": "Nancy",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/nancy.webp"
+      },
+      {
+        "name": "Rishi",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/rishi.webp"
+      },
+      {
+        "name": "Sajal Gupta",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/sajalgupta.webp"
+      },
+      {
+        "name": "Samarth",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/samarth.webp"
+      },
+      {
+        "name": "Sarthak",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/sarthak.webp"
+      },
+      {
+        "name": "Somya",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/somya.webp"
+      },
+      {
+        "name": "Tarun",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/tarun.webp"
+      },
+      {
+        "name": "Unknown",
+        "role": "Member",
+        "photo": "/images/StudentCouncil/11.0/20.webp"
+      }
     ]
   },
   "mentors": [
     {
       "name": "Prof. Anoop Kumar Gupta",
       "role": "Chief Patron",
-      "image": "/images/Anoop-Sir.jpeg"
+      "image": "/images/mentors/anoop-sir.webp"
     },
     {
       "name": "Deepak Sharma",
       "role": "Chief Mentor",
-      "image": "/images/Deepak_Sir.png"
+      "image": "/images/mentors/deepak_sir.webp"
     },
     {
       "name": "Jitendra Sharma",
       "role": "Activity Mentor",
-      "image": "/images/Jitendra_Sir.png"
+      "image": "/images/mentors/jitendra_sir.webp"
     }
   ]
 }

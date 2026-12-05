@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
+import About from "@/components/sections/About";
+import Pillars from "@/components/sections/Pillars";
+import Mentors from "@/components/sections/Mentors";
 
 export const metadata: Metadata = {
   title: "About | E-Cell GLA University",
   description:
-    "About the Entrepreneurship Cell at GLA University: mission, vision, and team.",
+    "About the Entrepreneurship Cell at GLA University: mission, ecosystem pillars, and mentors.",
 };
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
-      <h1 className="text-4xl sm:text-5xl font-bold">About E-Cell</h1>
-      <p className="mt-4 text-neutral-700 dark:text-neutral-300">
-        We foster innovation, startup culture, and founder-led initiatives through
-        mentorship, events, and resources. Our mission is to empower students to
-        explore, encounter, and endeavour.
-      </p>
-    </div>
+    <>
+      <section className="page-banner band--ink">
+        <div className="container">
+          <h1 className="hero-title uppercase text-plate-ink">About E-Cell GLAU</h1>
+          <p className="lead text-plate mt-3">
+            Student-led startup cell fostering campus ventures through mentorship, events, and resources.
+          </p>
+        </div>
+      </section>
+      <About showHeading={false} />
+      <Pillars />
+      <Mentors />
+    </>
   );
 }

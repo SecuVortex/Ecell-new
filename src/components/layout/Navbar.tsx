@@ -1,123 +1,101 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { Menu, X, Megaphone } from 'lucide-react';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { CalendarDays, Home, Images, Mail, Users } from "lucide-react";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "Initiatives", href: "/initiatives" },
+  { name: "Our Team", href: "/team" },
+  { name: "Gallery", href: "/gallery" },
+  { name: "About Us", href: "/about" },
+  { name: "Contact Us", href: "/contact" },
+];
 
-  // Handle scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+const appDockLinks = [
+  { name: "Home", href: "/", icon: Home },
+  { name: "Events", href: "/initiatives", icon: CalendarDays },
+  { name: "Team", href: "/team", icon: Users },
+  { name: "Gallery", href: "/gallery", icon: Images },
+  { name: "Contact", href: "/contact", icon: Mail },
+];
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isOpen]);
-
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Our Team', href: '/team' },
-    { name: 'Gallery', href: '/gallery' },
-    { name: 'About Us', href: '/about' },
-    { name: 'Contact Us', href: '/contact' },
-  ];
-
-  const navbarClasses = scrolled
-    ? 'fixed top-10 left-0 right-0 z-[100] bg-black/80 backdrop-blur-lg shadow-lg border-b border-white/10 transition-all duration-300'
-    : 'fixed top-10 left-0 right-0 z-[100] bg-black/20 backdrop-blur-md border-b border-white/5 transition-all duration-300';
+export default function Navbar() {
+  const pathname = usePathname();
 
   return (
     <>
-      {/* Breaking News Banner */}
-      <div className="fixed top-0 left-0 right-0 z-[101] bg-gradient-to-r from-[#FF6B35] to-[#f97316] text-white py-2 px-4 shadow-lg">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 animate-pulse">
-          <Megaphone className="w-4 h-4 flex-shrink-0" />
-          <p className="text-sm font-semibold text-center">
-            🚀 Dock n Deploy Workshop Coming Soon! Stay Tuned for Updates
-          </p>
-        </div>
-      </div>
+      <header className="site-nav">
+        <div className="container site-nav__inner">
+          <Link
+            href="/"
+            className="site-nav__brand"
+            aria-label="E-Cell GLA University Home"
+          >
+            <img
+              src="/images/logos/ecell-mark-orange.webp"
+              alt=""
+              width={34}
+              height={34}
+              className="w-8 h-8 object-contain"
+            />
+            <span>E-Cell GLAU</span>
+          </Link>
 
-      <nav className={navbarClasses}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <Link href="/" className="flex items-center space-x-2 z-[110]">
-              <div className="relative w-10 h-10">
-                <Image
-                  src="/images/E-Cell_New_Logo.png"
-                  alt="E-Cell Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                  unoptimized
-                />
-              </div>
-              <span className="text-white font-bold text-xl hidden sm:block">
-                E-Cell
-              </span>
+          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="site-nav__link"
+                aria-current={pathname === link.href ? "page" : undefined}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="hidden md:flex items-center">
+            <Link href="/contact" className="btn btn--secondary btn--sm">
+              Join E-Cell
             </Link>
+          </div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="text-white hover:text-orange-200 transition-colors duration-200 font-medium text-sm relative group"
-                >
-                  {link.name}
-                  <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full"></span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden z-[110] text-white p-2"
-              aria-label="Toggle menu"
-              type="button"
+          <div className="flex md:hidden items-center gap-3 shrink-0">
+            <Link
+              href="/about"
+              className="text-sm font-medium text-plate-ink px-2 py-2.5 whitespace-nowrap hover:text-accent transition-colors"
+              aria-current={pathname === "/about" ? "page" : undefined}
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
+              About
+            </Link>
+            <Link href="/contact" className="btn btn--primary btn--sm">
+              Join
+            </Link>
           </div>
         </div>
+      </header>
 
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="fixed inset-0 bg-black/95 backdrop-blur-xl z-[105] md:hidden">
-            <div className="flex flex-col items-center justify-center h-full space-y-6 px-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-white text-2xl font-bold hover:text-orange-500 transition-all duration-300 text-center w-full py-2"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+      <nav className="mobile-app-dock md:hidden" aria-label="Mobile app navigation">
+        <div className="mobile-app-dock__grid">
+          {appDockLinks.map((item) => {
+            const Icon = item.icon;
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="mobile-app-dock__item"
+                aria-current={isActive ? "page" : undefined}
+              >
+                <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+        </div>
       </nav>
     </>
   );
-};
-
-export default Navbar;
+}

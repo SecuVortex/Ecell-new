@@ -1,100 +1,62 @@
-"use client";
+import { Plus } from "lucide-react";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Minus } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-const FAQS: FAQItem[] = [
+const FAQS = [
   {
     question: "What is the Entrepreneurship Cell?",
-    answer: "Entrepreneurship Cell is a non-profit student's organization dedicated to promoting the spirit of entrepreneurship among students. Therefore, the E-Cell organises various events related to entrepreneurship."
+    answer:
+      "A non-profit student organization fostering startup culture through workshops, founder talks, and venture sprints.",
   },
   {
-    question: "What does E-Cell focuses on?",
-    answer: "E-Cell focuses on leveraging Entrepreneurship and Innovation. We focus on fostering new ideas and we also help students to grow their network."
+    question: "What does E-Cell focus on?",
+    answer:
+      "Helping students validate startup ideas, form teams, and connect with experienced mentors.",
   },
   {
-    question: "Where is the Entrepreneurship Cell, GLAU situated?",
-    answer: "Entrepreneurship Cell, GLAU, is situated at GLA University, Mathura."
+    question: "Where is E-Cell GLAU situated?",
+    answer: "GLA University, Mathura, Uttar Pradesh.",
   },
   {
-    question: "How can i be a part of the E-Cell?",
-    answer: "The E-Cell has it's membership drive occasionally. One can register the form to be a member of the E-Cell, GLAU."
+    question: "How can I be a part of E-Cell?",
+    answer:
+      "Join during semester membership drives via the contact form below or by attending campus sessions.",
   },
   {
     question: "What is the size of the Student Council?",
-    answer: "The Student Council consists of 30 students from around the campus."
+    answer:
+      "Student coordinators and leads collaborate across campus departments each academic tenure.",
   },
   {
-    question: "How is the E-Cell's environment?",
-    answer: "At the E-Cell, we have mentors who have immense experience, students who aid each other to achieve the next level and to rock as a team. New ideas are born at the E-Cell."
-  }
+    question: "What kind of support do founders receive?",
+    answer:
+      "Mentorship, Pitch Cafe critiques, and incubation pathways via StartUp LaunchPad and SPARKL TBI.",
+  },
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const sectionRef = useRef(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  useEffect(() => {
-    // GSAP animations disabled for debugging
-  }, []);
-
   return (
-    <section className="py-20" id="faq" ref={sectionRef}>
-      <div className="container mx-auto px-4">
-        <h2 
-          className="section-title text-4xl md:text-5xl font-bold text-center text-white mb-12 uppercase tracking-tight"
-        >
-          Frequently Asked Questions
-        </h2>
+    <section id="faq" className="section band--ink">
+      <div className="container grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-4 space-y-3">
+          <h2 className="uppercase text-plate-ink">E-Cell GLAU questions</h2>
+          <p className="lead text-plate">
+            Membership, council structure, and founder support at GLA University.
+          </p>
+        </div>
 
-        <div className="faq-list max-w-[800px] mx-auto space-y-4">
+        <div className="lg:col-span-8 border-t-[3px] border-plate-ink divide-y divide-plate/25">
           {FAQS.map((faq, index) => (
-            <div
-              key={index}
-              className={`faq-item bg-[#1a1a1a] rounded-xl shadow-sm overflow-hidden transition-all duration-300 ${
-                openIndex === index ? "border-l-4 border-[#FF6B35]" : "border-l-4 border-transparent"
-              }`}
-            >
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full flex items-center justify-between p-6 text-left focus:outline-none group"
-              >
-                <span className="text-lg font-medium text-orange-500 group-hover:text-white transition-colors">
-                  {faq.question}
-                </span>
-                {openIndex === index ? (
-                  <Minus className="w-5 h-5 text-[#FF6B35]" />
-                ) : (
-                  <Plus className="w-5 h-5 text-neutral-400 group-hover:text-[#FF6B35]" />
-                )}
-              </button>
-              <AnimatePresence>
-                {openIndex === index && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
-                  >
-                    <div className="px-6 pb-6 text-neutral-300 leading-relaxed border-t border-neutral-800 pt-4">
-                      {faq.answer}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+            <details key={faq.question} open={index === 0} className="group py-4">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-display uppercase text-xl text-plate-ink">
+                <span>{faq.question}</span>
+                <Plus
+                  className="w-5 h-5 shrink-0 text-accent transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-2.5 text-plate leading-relaxed max-w-[65ch]">
+                {faq.answer}
+              </p>
+            </details>
           ))}
         </div>
       </div>

@@ -3,17 +3,21 @@ import ContactForm from "@/components/sections/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact | E-Cell GLA University",
-  description: "Get in touch with the Entrepreneurship Cell of GLA University.",
+  description: "Get in touch with the Entrepreneurship Cell of GLA University, Mathura.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-transparent pt-28 pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl sm:text-5xl font-bold text-white">Contact</h1>
-        <p className="mt-2 text-neutral-400">GLA University, Mathura — ecell@gla.ac.in</p>
-        <ContactForm />
-      </div>
-    </div>
+    <>
+      <section className="page-banner band--ink">
+        <div className="container">
+          <h1 className="hero-title uppercase text-plate-ink">Contact E-Cell GLAU</h1>
+          <p className="lead text-plate mt-3">
+            GLA University, Mathura (ecell@gla.ac.in, +91 8076527770).
+          </p>
+        </div>
+      </section>
+      <ContactForm showHeading={false} />
+    </>
   );
 }

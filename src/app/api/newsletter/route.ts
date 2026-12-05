@@ -1,41 +1,29 @@
-import { NextResponse } from 'next/server';
-import { z } from 'zod';
+import { NextResponse } from "next/server";
+import { z } from "zod";
 
 const newsletterSchema = z.object({
-  email: z.string().email('Invalid email address'),
+  email: z.string().email("Invalid email address"),
 });
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    
-    // Server-side validation
+
     const result = newsletterSchema.safeParse(body);
     if (!result.success) {
-      return NextResponse.json(
-        { error: 'Invalid email' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "invalid_email" }, { status: 400 });
     }
 
-    const { email } = result.data;
-
-    // TODO: Integrate with newsletter service (e.g., Mailchimp, ConvertKit, Database)
-    // Example: await db.newsletter.create({ data: { email } });
-
-    if (process.env.NODE_ENV === 'development') {
-      console.log('Newsletter subscription:', email);
-    }
-
+    // No newsletter list service or database is configured in this repository yet.
     return NextResponse.json(
-      { message: 'Subscribed successfully' },
-      { status: 200 }
+      {
+        error: "not_configured",
+        message: "Nothing was sent: newsletter delivery is not connected yet.",
+      },
+      { status: 501 }
     );
   } catch (error) {
-    console.error('Newsletter API Error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    console.error("Newsletter API Error:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

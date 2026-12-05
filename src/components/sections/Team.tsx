@@ -1,11 +1,9 @@
 "use client";
-import { useMemo, useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import Image from "next/image";
-import { Linkedin, ChevronLeft, ChevronRight } from "lucide-react";
 
+import { useMemo, useRef, useState } from "react";
+import { Linkedin, X } from "lucide-react";
 import teamData from "@/data/team-councils.json";
-const { councils } = teamData;
+
 type Member = {
   name: string;
   role: string;
@@ -13,124 +11,280 @@ type Member = {
   linkedin?: string;
 };
 
+const { councils } = teamData as { councils: Record<string, Member[]> };
+
 const tabs = Object.entries(councils)
-  .sort(([v1], [v2]) => {
-    const n1 = parseFloat(v1);
-    const n2 = parseFloat(v2);
-    return n1 - n2;
-  })
+  .sort(([v1], [v2]) => parseFloat(v2) - parseFloat(v1))
   .map(([version, members]) => ({
     key: version,
-    label: `Team Council ${version}`,
+    label: `Council ${version}`,
     data: members,
   }));
 
-function Card({ m }: { m: Member }) {
-  return (
-    <motion.article
-      className="group relative w-full h-[350px] rounded-2xl bg-[#1a1a1a] border border-neutral-800 p-6 text-white"
-      whileHover={{ y: -10 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-    >
-      <div className="absolute inset-0 rounded-2xl p-[1px] bg-gradient-to-b from-[#FF6B35] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-      <div className="flex flex-col items-center h-full relative z-10">
-        <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#FF6B35] to-[#f97316]">
-          <div className="relative w-[140px] h-[140px] rounded-full overflow-hidden border-4 border-[#1a1a1a]">
-            <Image src={m.photo} alt={m.name} fill className="object-cover group-hover:scale-110 transition-transform duration-500" unoptimized loading="lazy" />
-          </div>
-        </div>
-        <h3 className="mt-4 text-xl font-bold text-center group-hover:text-[#FF6B35] transition-colors">{m.name}</h3>
-        <div className="h-[2px] w-[40px] bg-[#FF6B35] rounded-full mt-2 group-hover:w-[60px] transition-all" />
-        <p className="mt-2 text-neutral-400 text-sm text-center uppercase tracking-wider">{m.role}</p>
-        <div className="mt-auto flex items-center justify-center">
-          <a href={m.linkedin || "#"} aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center hover:bg-[#FF6B35] hover:text-white transition-all">
-            <Linkedin className="w-5 h-5" />
-          </a>
-        </div>
-      </div>
-    </motion.article>
-  );
+const ROLE_FILTERS = [
+  { key: "all", label: "All roles" },
+  { key: "leadership", label: "Leadership" },
+  { key: "tech", label: "Tech & Design" },
+  { key: "growth", label: "Events & PR" },
+] as const;
+
+type RoleFilter = (typeof ROLE_FILTERS)[number]["key"];
+
+function matchesRoleFilter(role: string, filter: RoleFilter): boolean {
+  if (filter === "all") return true;
+  const r = role.toLowerCase();
+  if (filter === "leadership") {
+    return /president|head|lead|director|secretary|treasurer|mentor|coordinator/.test(r);
+  }
+  if (filter === "tech") {
+    return /tech|web|design|creative|video|media|content/.test(r);
+  }
+  return /event|pr|corporate|sponsor|relation|marketing|outreach|operation/.test(r);
 }
 
-export default function Team() {
-  const [active, setActive] = useState(tabs[tabs.length - 1]?.key ?? Object.keys(councils)[0]);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  
+export default function Team({
+  compact = false,
+  showHeading = true,
+}: {
+  compact?: boolean;
+  showHeading?: boolean;
+}) {
+  const [active, setActive] = useState(tabs[0]?.key ?? "11.0");
+  const [roleFilter, setRoleFilter] = useState<RoleFilter>("all");
+  const [query, setQuery] = useState("");
+  const [selectedMember, setSelectedMember] = useState<Member | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
   const activeData = useMemo(
     () => tabs.find((t) => t.key === active) ?? tabs[0],
     [active]
   );
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollContainerRef.current) {
-      const { scrollLeft, clientWidth } = scrollContainerRef.current;
-      const scrollTo = direction === 'left' ? scrollLeft - 200 : scrollLeft + 200;
-      scrollContainerRef.current.scrollTo({ left: scrollTo, behavior: 'smooth' });
-    }
+  const filteredMembers = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = activeData.data.filter((m) => {
+      if (!matchesRoleFilter(m.role, roleFilter)) return false;
+      if (q && !m.name.toLowerCase().includes(q) && !m.role.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+    return compact && !q && roleFilter === "all" ? list.slice(0, 8) : list;
+  }, [activeData, compact, query, roleFilter]);
+
+  const openMemberModal = (member: Member) => {
+    setSelectedMember(member);
+    dialogRef.current?.showModal();
+  };
+
+  const closeMemberModal = () => {
+    dialogRef.current?.close();
+    setSelectedMember(null);
   };
 
   return (
-    <section id="team" className="bg-transparent py-20 relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-white text-3xl sm:text-5xl font-bold tracking-tight">STUDENT COUNCIL</h2>
-          <div className="h-1 w-20 bg-[#FF6B35] mx-auto mt-4 rounded-full" />
-        </div>
+    <section id="team" className="section">
+      <div className="container">
+        {showHeading && (
+          <div className="section-head">
+            <h2>Student council</h2>
+            <p className="lead text-ink-2">
+              Eleven student cohorts who have built and run E-Cell GLA University.
+            </p>
+          </div>
+        )}
 
-        {/* Sliding Tabs Section */}
-        <div className="relative group max-w-4xl mx-auto mb-16">
-          <button 
-            onClick={() => scroll('left')}
-            className="absolute -left-4 sm:-left-12 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-[#1a1a1a] border border-neutral-800 text-white hover:bg-[#FF6B35] transition-colors shadow-xl"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-          
-          <div 
-            ref={scrollContainerRef}
-            className="flex items-center gap-4 overflow-x-auto scrollbar-hide px-4 py-4 mask-fade-edges"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {tabs.map((t) => (
+        <div
+          className="flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2 pb-2 sm:pb-0 mb-6"
+          role="tablist"
+          aria-label="Council cohorts"
+        >
+          {tabs.map((t) => {
+            const isSelected = active === t.key;
+            return (
               <button
                 key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setActive(t.key)}
-                className={`flex-shrink-0 px-6 py-2 rounded-full border transition-all duration-300 ${
-                  active === t.key 
-                    ? 'bg-[#FF6B35] border-[#FF6B35] text-white shadow-[0_0_20px_rgba(255,107,53,0.3)]' 
-                    : 'bg-[#1a1a1a] border-neutral-800 text-neutral-400 hover:border-neutral-600'
+                className={`min-h-[44px] px-4 border-2 border-ink text-sm font-medium shrink-0 cursor-pointer transition-colors ${
+                  isSelected
+                    ? "bg-ink text-plate-ink"
+                    : "bg-plate text-ink hover:bg-accent-warm"
                 }`}
               >
-                <span className="text-sm sm:text-base font-medium whitespace-nowrap">{t.label}</span>
+                {t.label}
               </button>
-            ))}
+            );
+          })}
+        </div>
+
+        <div className="mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="chip-rail" role="tablist" aria-label="Filter by role">
+            {ROLE_FILTERS.map((rf) => {
+              const selected = roleFilter === rf.key;
+              return (
+                <button
+                  key={rf.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setRoleFilter(rf.key)}
+                  className={`min-h-[44px] px-3 border-2 border-ink text-xs font-medium shrink-0 cursor-pointer transition-colors ${
+                    selected
+                      ? "bg-accent text-accent-ink"
+                      : "bg-paper text-ink hover:bg-accent-warm"
+                  }`}
+                >
+                  {rf.label}
+                </button>
+              );
+            })}
           </div>
 
-          <button 
-            onClick={() => scroll('right')}
-            className="absolute -right-4 sm:-right-12 top-1/2 -translate-y-1/2 z-20 p-2 rounded-full bg-[#1a1a1a] border border-neutral-800 text-white hover:bg-[#FF6B35] transition-colors shadow-xl"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <p className="text-sm font-medium text-ink-2 whitespace-nowrap">
+              {filteredMembers.length} of {activeData.data.length} in {activeData.label}
+            </p>
+            <div className="w-full sm:w-64">
+              <label htmlFor="team-search" className="visually-hidden">
+                Search cohort members
+              </label>
+              <input
+                id="team-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search name or role"
+                className="field"
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Team Grid */}
-        <div className="relative min-h-[600px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={active}
-              initial={{ opacity: 0, x: 20, filter: "blur(10px)" }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, x: -20, filter: "blur(10px)" }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filteredMembers.map((m, idx) => (
+            <article
+              key={`${activeData.key}-${m.name}-${idx}`}
+              className="bg-plate border-2 border-ink p-4 flex flex-col gap-3"
             >
-              {activeData.data.map((m) => (
-                <Card key={`${active}-${m.name}`} m={m} />
-              ))}
-            </motion.div>
-          </AnimatePresence>
+              <figure
+                className="photo-frame aspect-square w-full overflow-hidden"
+                data-slot={`member-${activeData.key}-${idx}`}
+                data-alt={m.name}
+              >
+                <img
+                  src={m.photo}
+                  alt={m.name}
+                  width={360}
+                  height={360}
+                  className="object-cover object-top"
+                  loading={idx > 3 ? "lazy" : undefined}
+                />
+              </figure>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <h3 className="uppercase text-lg text-ink truncate">
+                    {m.name}
+                  </h3>
+                  <p className="text-sm text-ink-2 mt-0.5">{m.role}</p>
+                </div>
+                {m.linkedin && (
+                  <a
+                    href={m.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${m.name} LinkedIn`}
+                    className="inline-flex items-center justify-center w-11 h-11 border border-ink text-ink hover:bg-accent shrink-0"
+                  >
+                    <Linkedin className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => openMemberModal(m)}
+                className="min-h-[44px] w-full px-3 border-2 border-ink bg-paper text-ink hover:bg-accent-warm text-xs font-medium cursor-pointer transition-colors mt-auto"
+              >
+                Quick view
+              </button>
+            </article>
+          ))}
         </div>
+
+        {filteredMembers.length === 0 && (
+          <div className="plate bg-plate text-center py-8 text-ink-2 mt-4">
+            No members match your filter in {activeData.label}.{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setRoleFilter("all");
+                setQuery("");
+              }}
+              className="underline text-ink font-medium cursor-pointer"
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
+
+        {compact && activeData.data.length > 8 && (
+          <div className="mt-8">
+            <a href="/team" className="btn btn--secondary">
+              View all {activeData.data.length} members in {activeData.label}
+            </a>
+          </div>
+        )}
+
+        <dialog
+          ref={dialogRef}
+          onClick={(e) => {
+            if (e.target === dialogRef.current) closeMemberModal();
+          }}
+          className="m-auto p-0 max-w-md w-[92vw] bg-plate border-[3px] border-ink text-ink backdrop:bg-ink/80"
+        >
+          {selectedMember && (
+            <div className="p-5 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="uppercase text-2xl text-ink">{selectedMember.name}</h3>
+                  <p className="text-sm text-accent-deep font-medium mt-1">
+                    {activeData.label} · {selectedMember.role}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeMemberModal}
+                  className="inline-flex items-center justify-center w-11 h-11 border-2 border-ink bg-paper-2 text-ink hover:bg-accent cursor-pointer shrink-0"
+                  aria-label="Close member profile"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+              <figure className="photo-frame aspect-square w-full overflow-hidden" data-slot="member-modal">
+                <img
+                  src={selectedMember.photo}
+                  alt={selectedMember.name}
+                  width={480}
+                  height={480}
+                  className="object-cover object-top"
+                />
+              </figure>
+              {selectedMember.linkedin && (
+                <a
+                  href={selectedMember.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--primary w-full"
+                >
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
+                  Connect on LinkedIn
+                </a>
+              )}
+            </div>
+          )}
+        </dialog>
       </div>
     </section>
   );

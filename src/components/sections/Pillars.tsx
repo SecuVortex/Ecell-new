@@ -1,134 +1,92 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Lightbulb, Atom, Rocket } from "lucide-react";
 
-type Pillar = {
-  key: string;
-  icon: React.ReactNode;
-  title: string;
-  brief: string;
-  description: string;
-};
+import { useState } from "react";
 
-const pillars: Pillar[] = [
+const pillars = [
   {
     key: "genie",
-    icon: <Lightbulb className="w-12 h-12 text-[#FF6B35]" />,
     title: "GENIE",
-    brief:
-      "GLAU Ecosystem for Nurturing Innovation & Entrepreneurship.",
+    brief: "GLAU Ecosystem for Nurturing Innovation & Entrepreneurship.",
     description:
-      "GLAU Ecosystem for Nurturing Innovation & Entrepreneurship will be an overarching ecosystem. It will have a new structure and a new Governance Model, to include all the entrepreneurship and innovation-based organizations launched and nurtured at GLA University.",
+      "Overarching governance model uniting all entrepreneurship and innovation-based student organizations launched and nurtured at GLA University.",
+    metric: "University-wide governance",
   },
   {
     key: "newgen-iedc",
-    icon: <Atom className="w-12 h-12 text-[#FF6B35]" />,
     title: "NewGen IEDC",
-    brief:
-      "Programme by NSTEDB, DST to inculcate innovation & entrepreneurship among young students.",
+    brief: "DST NSTEDB programme building young S&T ventures.",
     description:
-      "New Generation Innovation and Entrepreneurship Development Centre is a programme launched by NSTEDB, DST, Govt. of India. NewGen IEDC aims to inculcate the spirit of innovation and entrepreneurship amongst the young S&T students, encourage and support start-up creation through guidance, mentorship and support.",
+      "New Generation Innovation and Entrepreneurship Development Centre launched by NSTEDB, DST, Govt. of India to support student start-up creation.",
+    metric: "DST, Govt. of India",
   },
   {
     key: "iic",
-    icon: <Lightbulb className="w-12 h-12 text-[#FF6B35]" />,
     title: "IIC",
-    brief:
-      "Established as per the norms of Innovation Cell, Ministry of HRD, Govt. Of India.",
+    brief: "Institution Innovation Council formed under MHRD norms.",
     description:
-      "GLA University, Mathura has established Institution Innovation Council (IIC) as per the norms of Innovation Cell, Ministry of HRD, Govt. Of India during IIC Calendar year 2018-19.",
+      "Established at GLA University, Mathura as per Innovation Cell, Ministry of HRD, Govt. of India guidelines since 2018-19.",
+    metric: "Active since 2018-19",
   },
   {
     key: "startup-launchpad",
-    icon: <Rocket className="w-12 h-12 text-[#FF6B35]" />,
     title: "StartUp LaunchPad",
-    brief:
-      "Established to encourage students to start their own venture with currently 21 active teams.",
+    brief: "Active campus venture studio with 21 student teams.",
     description:
-      "StartUp LaunchPad was established at GLA University, Mathura with the aim of encouraging students to start their own venture. Currently 21 different teams are working on different startups, out of these 12 are Physical Startups and 09 are working in virtual mode.",
+      "Home to 21 active student startup teams, spanning 12 physical startups and 9 teams operating in virtual mode.",
+    metric: "21 active teams (12 physical, 9 virtual)",
   },
 ];
 
-function PillarCard({ pillar }: { pillar: Pillar }) {
-  const [flipped, setFlipped] = useState(false);
+export default function Pillars() {
+  const [selectedKey, setSelectedKey] = useState(pillars[0].key);
+  const current = pillars.find((p) => p.key === selectedKey) ?? pillars[0];
+
   return (
-    <button
-      type="button"
-      onClick={() => setFlipped((v) => !v)}
-      className="relative w-full h-full focus-visible:outline-none"
-      aria-label={`${pillar.title} details`}
-    >
-      <div
-        className="relative w-full h-full transition-transform duration-500 ease-out"
-        style={{ transformStyle: "preserve-3d", transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
-      >
-        <div
-          className="absolute inset-0 p-8 rounded-2xl bg-[#1a1a1a] border-2 border-transparent text-white flex flex-col items-center"
-          style={{ backfaceVisibility: "hidden" }}
-        >
-          <div>{pillar.icon}</div>
-          <h3 className="mt-4 text-xl font-bold text-center">{pillar.title}</h3>
-          <p className="mt-3 text-sm text-neutral-400 text-center max-w-prose">
-            {pillar.brief}
+    <section id="genie" className="section">
+      <div className="container space-y-8">
+        <div className="section-head">
+          <h2>Ecosystem pillars</h2>
+          <p className="lead text-ink-2">
+            Four institutional cells supporting ideation, mentorship, and early-stage incubation on campus.
           </p>
         </div>
-        <div
-          className="absolute inset-0 p-8 rounded-2xl text-white flex flex-col items-center justify-between"
-          style={{
-            transform: "rotateY(180deg)",
-            backfaceVisibility: "hidden",
-            backgroundImage: "var(--gradient)",
-          }}
-        >
-          <div className="text-center text-sm sm:text-base">{pillar.description}</div>
-          <div>
-            <span className="inline-block px-5 py-2 rounded border border-white text-white hover:bg-white hover:text-black transition-colors">Learn More</span>
-          </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="Ecosystem pillars">
+          {pillars.map((p, index) => {
+            const selected = p.key === current.key;
+            return (
+              <button
+                key={p.key}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setSelectedKey(p.key)}
+                className={`min-h-[48px] px-4 border-2 border-ink text-left cursor-pointer transition-colors flex items-center justify-between gap-2 ${
+                  selected
+                    ? "bg-ink text-plate-ink"
+                    : "bg-plate text-ink hover:bg-accent-warm"
+                }`}
+              >
+                <span className="font-display uppercase text-lg">{p.title}</span>
+                <span className="font-outlier num text-sm">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </button>
+            );
+          })}
         </div>
-      </div>
-    </button>
-  );
-}
 
-export default function Pillars() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const ctx = gsap.context(() => {
-      const items = gridRef.current?.querySelectorAll("[data-pillar]");
-      if (!items) return;
-      gsap.set(items, { autoAlpha: 0, y: 60 });
-      gsap.to(items, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.2,
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-      });
-    }, sectionRef);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section id="genie" ref={sectionRef} className="py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="text-center text-white text-3xl sm:text-4xl font-bold">E-CELL GLAU & ITS PILLARS</h2>
-        <div ref={gridRef} className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
-          {pillars.map((p) => (
-            <div key={p.key} data-pillar className="h-[260px]">
-              <PillarCard pillar={p} />
-            </div>
-          ))}
+        <div className="plate grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-5 space-y-2">
+            <span className="inline-block px-3 py-1 bg-accent-warm border border-ink text-sm font-medium text-ink">
+              {current.metric}
+            </span>
+            <h3 className="uppercase text-3xl text-ink">{current.title}</h3>
+          </div>
+          <div className="lg:col-span-7 space-y-2">
+            <p className="font-medium text-ink">{current.brief}</p>
+            <p className="text-ink-2 leading-relaxed">{current.description}</p>
+          </div>
         </div>
       </div>
     </section>

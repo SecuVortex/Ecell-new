@@ -1,43 +1,28 @@
-import { NextResponse } from 'next/server';
-import { contactSchema } from '@/lib/validators/contact';
+import { NextResponse } from "next/server";
+import { contactSchema } from "@/lib/validators/contact";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    
-    // Server-side validation
+
     const result = contactSchema.safeParse(body);
     if (!result.success) {
       return NextResponse.json(
-        { error: 'Invalid input', details: result.error.issues },
+        { error: "invalid_input", details: result.error.issues },
         { status: 400 }
       );
     }
 
-    const { name, email, subject, message } = result.data;
-
-    // TODO: Integrate with an email service (e.g., Resend, Nodemailer, SendGrid)
-    // Example with Resend:
-    // await resend.emails.send({
-    //   from: 'Contact Form <onboarding@resend.dev>',
-    //   to: 'ecell@gla.ac.in',
-    //   subject: `New Contact: ${subject}`,
-    //   text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
-    // });
-
-    if (process.env.NODE_ENV === 'development') {
-      console.log('Contact form submitted:', { name, email, subject, message });
-    }
-
+    // No mail provider or database is configured in this repository yet.
     return NextResponse.json(
-      { message: 'Message sent successfully' },
-      { status: 200 }
+      {
+        error: "not_configured",
+        message: "Nothing was sent: form delivery is not connected yet. Email ecell@gla.ac.in directly.",
+      },
+      { status: 501 }
     );
   } catch (error) {
-    console.error('Contact API Error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
+    console.error("Contact API Error:", error);
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
