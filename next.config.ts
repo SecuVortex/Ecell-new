@@ -7,14 +7,6 @@ const nextConfig: NextConfig = {
   // Performance optimizations
   experimental: {
     optimizePackageImports: ['framer-motion', 'lucide-react'],
-    turbo: {
-      rules: {
-        '*.svg': {
-          loaders: ['@svgr/webpack'],
-          as: '*.js',
-        },
-      },
-    },
   },
   
   // Compression and optimization
@@ -51,6 +43,14 @@ const nextConfig: NextConfig = {
   
   // Bundle optimization
   webpack: (config, { dev, isServer }) => {
+    // Add SVG loader (handled previously via experimental.turbo)
+    if (config.module && Array.isArray(config.module.rules)) {
+      config.module.rules.push({
+        test: /\.svg$/i,
+        issuer: /\.(js|ts|jsx|tsx)$/,
+        use: ['@svgr/webpack'],
+      });
+    }
     // Optimize bundle splitting
     if (!dev && !isServer) {
       config.optimization.splitChunks = {

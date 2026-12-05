@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Eye, X, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import LightGallery from 'lightgallery/react';
 import { NoiseBackground } from "@/components/ui/noise-background";
+import GALLERY_ITEMS from "@/data/gallery-items";
 
 // import styles
 import 'lightgallery/css/lightgallery.css';
@@ -32,22 +33,6 @@ const CATEGORIES = [
   "Competitions",
   "TEDx",
   "Meetings",
-];
-
-// Placeholder data - replace with actual images
-const GALLERY_ITEMS: GalleryItem[] = [
-  { id: 1, src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&q=80&w=800", category: "Events", title: "Tech Summit 2024", width: 800, height: 600 },
-  { id: 2, src: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&q=80&w=800", category: "Meetings", title: "Core Team Meet", width: 800, height: 1200 },
-  { id: 3, src: "https://images.unsplash.com/photo-1591115765373-5207764f72e7?auto=format&fit=crop&q=80&w=800", category: "Workshops", title: "Design Workshop", width: 800, height: 800 },
-  { id: 4, src: "https://placehold.co/800x600/FF6B35/white?text=TEDxGLAU", category: "TEDx", title: "TEDxGLAU 2023", width: 800, height: 1000 },
-  { id: 5, src: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=800", category: "Competitions", title: "Hackathon Finals", width: 800, height: 600 },
-  { id: 6, src: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=800", category: "Events", title: "Guest Lecture", width: 800, height: 1200 },
-  { id: 7, src: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80&w=800", category: "Meetings", title: "Brainstorming Session", width: 800, height: 800 },
-  { id: 8, src: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&q=80&w=800", category: "Events", title: "Networking Night", width: 800, height: 600 },
-  { id: 9, src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800", category: "Workshops", title: "Coding Bootcamp", width: 800, height: 1000 },
-  { id: 10, src: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&q=80&w=800", category: "Competitions", title: "Pitch Deck Day", width: 800, height: 600 },
-  { id: 11, src: "https://images.unsplash.com/photo-1560523159-4a9692d222ef?auto=format&fit=crop&q=80&w=800", category: "TEDx", title: "Speaker Series", width: 800, height: 1200 },
-  { id: 12, src: "https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&q=80&w=800", category: "Meetings", title: "Annual General Meeting", width: 800, height: 800 },
 ];
 
 interface LightGalleryInstance {
@@ -167,6 +152,7 @@ export default function Gallery() {
                                 placeholder="blur"
                                 blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABLAEsDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//Z"
                                 quality={75}
+                                unoptimized
                             />
                             
                             {/* Overlay */}
